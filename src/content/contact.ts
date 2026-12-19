@@ -21,7 +21,6 @@ type FactAboutMe = {
 export type ContactInfo = {
   greeting: Greeting
   channels: readonly ContactChannel[]
-  topics: readonly string[]
   factsAboutMe: readonly FactAboutMe[]
 }
 
@@ -29,7 +28,7 @@ export const contact: ContactInfo = {
   greeting: {
     headline: 'Always up for a good conversation',
     detail:
-      "I'm happily employed, so I'm not job hunting. But I like talking software, swapping ideas and hearing what you think of my work. LinkedIn is the quickest way to reach me.",
+      "I like talking software, swapping ideas and hearing what you think of my work. LinkedIn is the quickest way to reach me.",
   },
   channels: [
     {
@@ -46,7 +45,6 @@ export const contact: ContactInfo = {
       href: 'https://github.com/PieterSwillens',
     },
   ],
-  topics: ['Talking shop', 'Architecture & refactoring', 'Feedback on my projects', 'Meeting fellow developers'],
   factsAboutMe: [
     { label: 'Based in', value: 'Belgium' },
     { label: 'Languages', value: 'Dutch, English' },

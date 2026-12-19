@@ -66,6 +66,7 @@
     font-size: var(--text-xs);
     font-weight: 600;
     letter-spacing: 0.35em;
+    text-transform: uppercase;
     opacity: 0.6;
     animation: var(--motion-fade-up-name) 0.8s var(--hero-ease) 0.3s both;
 }
@@ -79,6 +80,7 @@
     line-height: 0.8;
     font-weight: 900;
     letter-spacing: -0.06em;
+    text-transform: uppercase;
 }
 
 .content_container__title span:first-child {
@@ -102,7 +104,7 @@
 }
 
 .content_container__titleAccent::after {
-    content: "DEV.";
+    content: attr(data-text);
     position: absolute;
     inset: 0;
     color: transparent;

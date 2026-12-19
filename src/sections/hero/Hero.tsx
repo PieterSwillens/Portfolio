@@ -23,10 +23,10 @@ export function Hero({ profile, particlesConfig, sectionId }: HeroProps) {
 
       <div className={ styles.content_container }>
         <span className={ styles.content_container__eyebrow }>
-          PIETER SWILLENS | BACKEND
+          { profile.name } | { profile.focus }
         </span>
         <h1 className={ styles.content_container__title }>
-          <span>SOFTWARE</span> <span className={ styles.content_container__titleAccent }>DEV.</span>
+          <span>{ profile.headline.lead }</span> <span className={ styles.content_container__titleAccent } data-text={ profile.headline.accent }>{ profile.headline.accent }</span>
         </h1>
         <div className={ styles.content_container__subtitle }>
           <span/> Building on principles, not shortcuts.

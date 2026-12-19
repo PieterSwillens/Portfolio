@@ -15,7 +15,7 @@ type ContactProps = {
 
 const sectionHeaderInfo = {
   title: "Let's talk",
-  intro: "Have a project in mind, a question about something I built, or just want to talk software? Reach out through any of the platforms below."
+  intro: "Have a question about something I built, an idea to share, or just want to talk software? Reach out through any of the platforms below."
 }
 
 const channelIcons: Record<ContactChannelId, ComponentType<IconProps>> = {
