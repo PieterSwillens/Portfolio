@@ -25,9 +25,7 @@ export default function App() {
 
   return (
     <>
-      <nav>
-        <Navigation links={ navLinks }/>
-      </nav>
+      <Navigation links={ navLinks }/>
 
       <main>
         <Hero sectionId={ sectionIds.top } profile={ profile } particlesConfig={ particlesConfig }/>
@@ -37,9 +35,7 @@ export default function App() {
         <Contact sectionId={ sectionIds.contact } contact={ contact }/>
       </main>
 
-      <footer>
-        <Footer name={ profile.name } topAnchor={ sectionIds.top }/>
-      </footer>
+      <Footer name={ profile.name } topAnchor={ sectionIds.top }/>
     </>
   )
 }
