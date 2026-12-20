@@ -34,137 +34,117 @@ const definitions = {
   engineering: {
     label: 'Software Engineering',
     category: 'core',
-    description: 'The craft that ties everything here together: building software that stays easy to change. Architecture shapes it, practices protect it, and ways of working keep the team moving.',
+    description: 'To me, engineering is building software that stays easy to change. Architecture shapes it, practices protect it, and the way a team works keeps it moving.',
   },
+
+  // Architecture
   ddd: {
     label: 'Domain-Driven Design',
     category: 'architecture',
-    description: 'Modelling software around the business domain, with bounded contexts, aggregates, entities, value objects and domain events. Keeps the code and the language of the business aligned.',
-  },
-  clean: {
-    label: 'Clean Architecture',
-    category: 'architecture',
-    description: 'Concentric layers (entities, use cases, interface adapters, frameworks) where every dependency points inward. Business rules stay independent of frameworks, databases and UI.',
+    description: 'I model the code around the business domain. Developers and domain experts share one ubiquitous language, used in conversation and in the code itself, so what the code says is what the business means. Bounded contexts keep each model small enough to reason about.',
   },
   hexagonal: {
     label: 'Hexagonal Architecture',
     category: 'architecture',
-    description: 'Ports & Adapters: the application core talks to the outside world only through ports, while databases, UIs and external APIs plug in as interchangeable adapters.',
+    description: 'I keep the domain free of external dependencies and talk to the outside world through ports and adapters. That keeps coupling loose: I can test the business rules without a database or web server, and swap infrastructure without touching the core.',
   },
   'event-sourcing': {
     label: 'Event Sourcing',
     category: 'architecture',
-    description: 'Storing state as an append-only log of domain events instead of the current snapshot. Gives a full audit trail, point-in-time queries and the ability to rebuild projections.',
+    description: 'I store what happened as a sequence of events instead of overwriting state. That gives a full history and lets me rebuild the current state at any moment.',
   },
   'event-driven': {
     label: 'Event-Driven Architecture',
     category: 'architecture',
-    description: 'Services that communicate by publishing and reacting to events instead of calling each other directly. Keeps them loosely coupled and lets the system scale and evolve one part at a time.',
+    description: 'I let services react to events instead of calling each other directly, which keeps them loosely coupled and easier to change on their own.',
   },
+
+  // Practice
   tdd: {
     label: 'Test-Driven Development',
     category: 'practice',
-    description: 'Red, green, refactor: write a failing test, make it pass with the simplest code, then clean up. The tests drive the design and leave a safety net behind.',
+    description: 'I work in red, green, refactor sequence: write a failing test, make it pass with the simplest code, then clean up. The tests guard against regressions, and they are my documentation: they show how the code is meant to behave.',
   },
   solid: {
     label: 'SOLID Principles',
     category: 'practice',
-    description: 'Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion. Five principles for object-oriented code that is easy to change and extend.',
-  },
-  testing: {
-    label: 'Testing',
-    category: 'practice',
-    description: 'Unit, integration, end-to-end and contract tests, each used where it gives the fastest and most reliable signal. Catches regressions, documents behaviour and makes refactoring safe.',
+    description: 'SOLID is my toolbox for keeping coupling low. When a class becomes hard to change, I check the five principles to find out why and fix the cause.',
   },
   refactoring: {
     label: 'Refactoring',
     category: 'practice',
-    description: 'Improving the structure of code without changing its behaviour. Keeps technical debt in check and makes the next change cheaper and safer.',
+    description: 'I improve structure in small, safe steps while the tests stay green, so the clean, maintainable and easy to read.',
   },
+
+  // Way of working
   xp: {
     label: 'Extreme Programming',
     category: 'workflow',
-    description: 'Agile methodology built on technical excellence: continuous integration, small releases, collective ownership, pair programming, test-first development and constant refactoring.',
+    description: 'XP is the way of working I identify with most: small steps, constant feedback and a team that owns the code together.',
   },
   ensemble: {
     label: 'Ensemble Programming',
     category: 'workflow',
-    description: 'Mob programming: the whole team works on the same task at one keyboard, rotating the driver. Takes pairing a step further, with shared context, shared decisions and shared ownership.',
-  },
-  'small-steps': {
-    label: 'Small Steps',
-    category: 'workflow',
-    description: 'Tiny, safe increments. Every change is small enough to understand, review and revert, so progress never depends on a big-bang merge.',
+    description: 'In ensemble programming the whole team works on one problem at one keyboard. It sounds slower, but in my experience the speed doesn’t suffer, and everyone shares the knowledge and the decisions.',
   },
   feedback: {
     label: 'Fast Feedback',
     category: 'workflow',
-    description: 'Short loops between idea, code and production. Tests, CI, code review and pairing all exist to find out sooner whether we are on the right track.',
-  },
-  ownership: {
-    label: 'Collective Ownership',
-    category: 'workflow',
-    description: 'Nobody’s code, everybody’s code. Anyone on the team may improve any part of the system, which keeps knowledge shared and quality high.',
+    description: 'I shorten feedback loops wherever I can. Tests, CI/CD and working together in the ensemble tell me within minutes, not days, whether I’m heading in the right direction.',
   },
   ci: {
-    label: 'Continuous Integration',
+    label: 'CI/CD',
     category: 'workflow',
-    description: 'Integrating into the main branch many times a day, with a green build as the team’s shared heartbeat. Small, frequent merges surface problems within minutes instead of weeks.',
+    description: 'I integrate into the main branch continuously. A CI/CD pipeline checks every change automatically, so integration problems show up within minutes instead of weeks.',
   },
+
+  // Platform and operations
   observability: {
     label: 'Observability',
     category: 'platform',
-    description: 'Making a running system explain itself through metrics, logs and traces, dashboards and alerts. Problems are found with data instead of guesswork, ideally before the users notice.',
+    description: 'I want to see what software does in production through metrics, logs and traces, so I find problems before users do.',
   },
-  containerisation: {
-    label: 'Containerisation',
+  docker: {
+    label: 'Docker',
     category: 'platform',
-    description: 'Packaging an application together with its runtime, so it behaves the same on a laptop, in the pipeline and in production. Removes "works on my machine" from the conversation.',
+    description: 'I package services in containers so they run the same on my machine, in CI and in production.',
   },
-  orchestration: {
-    label: 'Orchestration',
+  kubernetes: {
+    label: 'Kubernetes',
     category: 'platform',
-    description: 'Scheduling, scaling and healing containers across a cluster. Enables rolling deployments, automatic restarts and capacity that follows the load.',
+    description: 'I run those containers on Kubernetes, which schedules, scales and restarts them for me.',
+  },
+  grafana: {
+    label: 'Grafana',
+    category: 'platform',
+    description: 'I use Grafana to turn metrics, logs and traces into dashboards and alerts the team can act on.',
+  },
+
+  // Technology
+  kotlin: {
+    label: 'Kotlin',
+    category: 'tech',
+    description: 'Kotlin is a modern JVM language that interoperates fully with Java, and I use it for backend work. Null safety and immutable data classes keep domain code short and hard to misuse.',
   },
   spring: {
     label: 'Spring Framework',
     category: 'tech',
-    description: 'The JVM application framework for dependency injection, web, data access and security. Widely used for backend services in Java and Kotlin.',
-  },
-  kotlin: {
-    label: 'Kotlin',
-    category: 'tech',
-    description: 'Concise, modern JVM language with null safety in the type system, extension functions, coroutines and seamless Java interop. First-class support in Spring.',
+    description: 'Spring is the standard framework for Java applications. I use it for dependency injection and the rest of what it offers, like web access, while keeping the domain free of framework code.',
   },
   typescript: {
     label: 'TypeScript',
     category: 'tech',
-    description: 'JavaScript with a type system that catches mistakes while typing instead of in production. Used for frontends and tooling, including this portfolio.',
+    description: 'I use TypeScript for front-ends like this portfolio.',
   },
   postgresql: {
     label: 'PostgreSQL',
     category: 'tech',
-    description: 'Dependable open-source relational database with strong consistency, rich SQL and JSON support. A solid default for transactional data and event stores.',
+    description: 'My database of choice!',
   },
   rabbitmq: {
     label: 'RabbitMQ',
     category: 'tech',
-    description: 'Message broker for asynchronous communication between services: queues, exchanges and routing, with acknowledgements and retries for reliable delivery.',
-  },
-  docker: {
-    label: 'Docker',
-    category: 'tech',
-    description: 'Builds and runs containers. Reproducible images for local development, CI and deployment.',
-  },
-  kubernetes: {
-    label: 'Kubernetes',
-    category: 'tech',
-    description: 'The standard platform for running containers at scale: declarative deployments, services, autoscaling and self-healing.',
-  },
-  grafana: {
-    label: 'Grafana',
-    category: 'tech',
-    description: 'Dashboards and alerting on top of metrics, logs and traces. Turns raw telemetry into something a team can act on.',
+    description: 'I use RabbitMQ as a message broker to publish and consume my events, allowing my services to stay decoupled.',
   },
 } satisfies Record<string, SkillDefinition>
 
@@ -183,12 +163,10 @@ const link = (from: SkillKey, to: SkillKey): SkillRelation => ({ from, to })
 export const relations: SkillRelation[] = [
   // The core fans out to the main disciplines
   link('engineering', 'ddd'),
-  link('engineering', 'clean'),
   link('engineering', 'hexagonal'),
   link('engineering', 'tdd'),
   link('engineering', 'solid'),
   link('engineering', 'xp'),
-  link('engineering', 'testing'),
   link('engineering', 'refactoring'),
   link('engineering', 'observability'),
 
@@ -197,12 +175,10 @@ export const relations: SkillRelation[] = [
   link('ddd', 'event-driven'),
   link('event-driven', 'event-sourcing'),
   link('ddd', 'hexagonal'),
-  link('clean', 'hexagonal'),
-  link('clean', 'solid'),
+  link('solid', 'hexagonal'),
   link('solid', 'refactoring'),
 
   // Testing and refactoring
-  link('tdd', 'testing'),
   link('tdd', 'refactoring'),
   link('tdd', 'feedback'),
 
@@ -210,37 +186,27 @@ export const relations: SkillRelation[] = [
   link('xp', 'tdd'),
   link('xp', 'refactoring'),
   link('xp', 'ensemble'),
-  link('xp', 'small-steps'),
   link('xp', 'feedback'),
-  link('xp', 'ownership'),
   link('xp', 'ci'),
-  link('ensemble', 'ownership'),
   link('ensemble', 'feedback'),
-  link('small-steps', 'refactoring'),
-  link('ci', 'testing'),
-  link('ci', 'small-steps'),
+  link('ci', 'tdd'),
   link('ci', 'feedback'),
 
   // Platform and operations
   link('observability', 'feedback'),
-  link('observability', 'orchestration'),
-  link('containerisation', 'orchestration'),
-  link('containerisation', 'ci'),
+  link('kubernetes', 'observability'),
+  link('kubernetes', 'docker'),
+  link('docker', 'ci'),
+  link('grafana', 'observability'),
 
   // Technology
-  link('spring', 'clean'),
   link('spring', 'hexagonal'),
   link('kotlin', 'spring'),
-  link('typescript', 'clean'),
-  link('typescript', 'testing'),
+  link('typescript', 'tdd'),
   link('postgresql', 'spring'),
   link('postgresql', 'event-sourcing'),
   link('rabbitmq', 'event-driven'),
   link('rabbitmq', 'spring'),
-  link('docker', 'containerisation'),
-  link('kubernetes', 'orchestration'),
-  link('kubernetes', 'docker'),
-  link('grafana', 'observability'),
 ]
 
 export const skillCategories: Record<SkillCategoryFilter, { label: string }> = {
