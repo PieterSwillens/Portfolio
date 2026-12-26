@@ -23,6 +23,7 @@ export function attachPointerInput(
   const { interaction } = state
   let dragStart: Point = { x: 0, y: 0 }
   let hasDragged = false
+  let clickedNode: GraphNode | null = null
 
   const toCanvasPoint = (event: PointerEvent): Point => {
     const box = canvas.getBoundingClientRect()
@@ -38,6 +39,7 @@ export function attachPointerInput(
   const restingCursor = () => (interaction.hovered ? 'grab' : 'default')
 
   const handleDown = (event: PointerEvent) => {
+    clickedNode = null
     const point = toCanvasPoint(event)
     trackPointer(point)
 
@@ -73,14 +75,19 @@ export function attachPointerInput(
     interaction.dragged = null
     if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId)
 
-    const wasClick = node !== null && !hasDragged
-    if (wasClick) handlers.onSelect(node === interaction.selected ? null : node.id)
+    clickedNode = hasDragged ? null : node
 
     canvas.style.cursor = restingCursor()
     if (event.pointerType === 'touch') {
       interaction.pointer.isInside = false
       interaction.hovered = null
     }
+  }
+
+  const handleClick = () => {
+    const node = clickedNode
+    clickedNode = null
+    if (node) handlers.onSelect(node === interaction.selected ? null : node.id)
   }
 
   const handleCancel = () => {
@@ -99,6 +106,7 @@ export function attachPointerInput(
     ['pointerup', handleUp as EventListener],
     ['pointercancel', handleCancel],
     ['pointerleave', handleLeave],
+    ['click', handleClick],
   ]
   listeners.forEach(([type, listener]) => canvas.addEventListener(type, listener))
   return () => listeners.forEach(([type, listener]) => canvas.removeEventListener(type, listener))
