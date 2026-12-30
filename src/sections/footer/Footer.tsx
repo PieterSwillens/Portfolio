@@ -5,7 +5,7 @@ type FooterProps = {
   topAnchor: string
 }
 
-const quote = 'The more I learn, the more I want to learn.'
+const quote = 'Success is not final, failure is not fatal: it is the courage to continue that counts'
 
 const currentYear = new Date().getFullYear()
 
